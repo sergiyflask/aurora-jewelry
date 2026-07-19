@@ -1,0 +1,2975 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* ===========================
+   VARIABLES
+=========================== */
+
+:root {
+
+    --bg: #0d0d0d;
+
+    --gold: #C8A96A;
+
+    --white: #f8f8f8;
+
+    --gray: #B8B8B8;
+
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body {
+
+    background: var(--bg);
+
+    color: var(--white);
+
+    font-family: "Inter", sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1, h2, h3, h4, h5 {
+
+    font-family: "Cormorant Garamond", serif;
+
+}
+
+/* ===========================
+   GLOBAL LAYOUT
+=========================== */
+
+.container-custom {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+section {
+    padding: 110px 0;
+}
+
+.section-label {
+    margin-bottom: 14px;
+
+    color: var(--gold);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    max-width: 760px;
+    margin-bottom: 24px;
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 500;
+    line-height: 0.95;
+}
+
+.section-text {
+    max-width: 620px;
+
+    color: var(--gray);
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .container-custom {
+        width: min(100% - 24px, 1180px);
+    }
+
+    section {
+        padding: 80px 0;
+    }
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+
+    width: 100%;
+    padding: 28px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--white);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 0.85;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.logo span {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--gold);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.main-nav a,
+.header-link {
+    position: relative;
+
+    color: rgba(248, 248, 248, 0.8);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+
+    transition: color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.main-nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover,
+.header-link:hover {
+    color: var(--white);
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.header-link {
+    color: var(--gold);
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    inset: -5%;
+
+    background-image: url("../images/hero-jewelry.webp");
+    background-size: cover;
+    background-position: center;
+
+    transform: scale(1.05);
+
+    filter: brightness(0.92) contrast(1.04);
+
+    will-change: transform;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            90deg,
+            rgba(8, 8, 8, 0.96) 0%,
+            rgba(8, 8, 8, 0.78) 38%,
+            rgba(8, 8, 8, 0.25) 68%,
+            rgba(8, 8, 8, 0.08) 100%
+    ),
+    linear-gradient(
+            180deg,
+            rgba(8, 8, 8, 0.55) 0%,
+            transparent 30%,
+            rgba(8, 8, 8, 0.45) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+
+    padding-top: 110px;
+}
+
+.hero-title {
+    max-width: 720px;
+    margin-bottom: 30px;
+
+    font-size: clamp(4rem, 7.5vw, 8rem);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.hero-title span {
+    display: block;
+
+    margin-left: 80px;
+
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.hero-text {
+    max-width: 540px;
+    margin-bottom: 40px;
+
+    color: rgba(248, 248, 248, 0.72);
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 17px 24px;
+
+    border: 1px solid rgba(200, 169, 106, 0.7);
+
+    color: var(--white);
+    background: rgba(13, 13, 13, 0.14);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+
+    backdrop-filter: blur(8px);
+
+    transition: color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.hero-button span {
+    color: var(--gold);
+    font-size: 1rem;
+
+    transition: transform 0.35s ease;
+}
+
+.hero-button:hover {
+    color: #111;
+    background: var(--gold);
+    border-color: var(--gold);
+
+    transform: translateY(-3px);
+}
+
+.hero-button:hover span {
+    color: #111;
+    transform: translate(3px, -3px);
+}
+
+.hero-scroll {
+    position: absolute;
+    right: 36px;
+    bottom: 36px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    transform: rotate(90deg);
+    transform-origin: right bottom;
+}
+
+.hero-scroll span {
+    color: rgba(248, 248, 248, 0.55);
+
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.scroll-line {
+    position: relative;
+
+    width: 70px;
+    height: 1px;
+
+    overflow: hidden;
+
+    background: rgba(248, 248, 248, 0.2);
+}
+
+.scroll-line::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background: var(--gold);
+
+    animation: scrollLine 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* ===========================
+   HERO ANIMATION
+=========================== */
+
+.hero .section-label,
+.hero-title,
+.hero-text,
+.hero-button {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.hero.is-loaded .section-label {
+    animation: heroFadeUp 0.7s ease forwards;
+}
+
+.hero.is-loaded .hero-title {
+    animation: heroFadeUp 0.9s ease 0.12s forwards;
+}
+
+.hero.is-loaded .hero-text {
+    animation: heroFadeUp 0.8s ease 0.28s forwards;
+}
+
+.hero.is-loaded .hero-button {
+    animation: heroFadeUp 0.8s ease 0.42s forwards;
+}
+
+@keyframes heroFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   SCROLLED HEADER
+=========================== */
+
+.site-header {
+    transition: background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    padding 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.site-header.is-scrolled {
+    position: fixed;
+
+    padding: 18px 0;
+
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ===========================
+   COLLECTIONS
+=========================== */
+
+.collections {
+    background: radial-gradient(
+            circle at 80% 20%,
+            rgba(200, 169, 106, 0.08),
+            transparent 28%
+    ),
+    var(--bg);
+}
+
+.collections-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 50px;
+
+    margin-bottom: 64px;
+}
+
+.collections-heading .section-title {
+    margin-bottom: 0;
+}
+
+.collections-heading .section-text {
+    max-width: 460px;
+}
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: repeat(2, 330px);
+    gap: 20px;
+}
+
+.collection-card {
+    position: relative;
+
+    display: block;
+    min-height: 330px;
+
+    overflow: hidden;
+
+    color: var(--white);
+    text-decoration: none;
+}
+
+.collection-card-large {
+    grid-row: 1 / 3;
+}
+
+.collection-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+.collection-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            180deg,
+            rgba(8, 8, 8, 0.05) 20%,
+            rgba(8, 8, 8, 0.88) 100%
+    );
+
+    transition: background 0.5s ease;
+}
+
+.collection-content {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 28px;
+    z-index: 2;
+}
+
+.collection-content span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--gold);
+
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+}
+
+.collection-content h3 {
+    margin-bottom: 6px;
+
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.collection-content p {
+    margin: 0;
+
+    color: rgba(248, 248, 248, 0.65);
+
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+
+    transform: translateY(12px);
+    opacity: 0;
+
+    transition: opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.collection-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.82);
+}
+
+.collection-card:hover .collection-content p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
+   REVEAL ON SCROLL
+=========================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+
+    transition: opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/*==========================
+        ABOUT
+==========================*/
+
+.about {
+    background: #090909;
+}
+
+.about-grid {
+
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: 90px;
+
+    align-items: center;
+}
+
+.about-image {
+
+    overflow: hidden;
+}
+
+.about-image img {
+
+    width: 100%;
+    display: block;
+
+    transition: transform .8s ease;
+}
+
+.about-image:hover img {
+
+    transform: scale(1.05);
+}
+
+.about-content .section-title {
+
+    max-width: 520px;
+}
+
+.about-content .section-text {
+
+    margin-bottom: 28px;
+}
+
+/*==========================
+      ABOUT STATS
+==========================*/
+
+.about-stats {
+
+    margin-top: 70px;
+
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.stat-card {
+
+    padding: 34px 15px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(200, 169, 106, .35);
+    border-bottom: 1px solid rgba(200, 169, 106, .15);
+
+    transition: .35s ease;
+}
+
+.stat-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: var(--gold);
+}
+
+/* ==========================
+   ANIMATED ABOUT STATS
+========================== */
+
+.stat-number {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    margin: 0 0 14px;
+
+    color: var(--gold);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(3.4rem, 5vw, 5rem);
+    font-weight: 500;
+    line-height: 0.85;
+}
+
+.stat-suffix {
+    margin-top: 5px;
+    margin-left: 4px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.34em;
+    font-weight: 400;
+}
+
+.stat-label {
+    display: block;
+
+    color: rgba(248, 248, 248, 0.7);
+
+    font-size: 0.68rem;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.counter {
+    min-width: 1ch;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Золоте світіння при завершенні рахунку */
+
+.stat-card.is-counted .stat-number {
+    animation: counterGlow 0.7s ease;
+}
+
+@keyframes counterGlow {
+    0% {
+        text-shadow: none;
+    }
+
+    50% {
+        text-shadow: 0 0 28px rgba(200, 169, 106, 0.42);
+    }
+
+    100% {
+        text-shadow: none;
+    }
+}
+
+/* ==========================
+   LUXURY DIVIDER
+========================== */
+
+.luxury-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 80px;
+
+    overflow: hidden;
+}
+
+.luxury-divider span {
+    display: block;
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(200, 169, 106, 0.8),
+            transparent
+    );
+
+    transform: scaleX(0);
+
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.luxury-divider span:first-child {
+    transform-origin: right;
+}
+
+.luxury-divider span:last-child {
+    transform-origin: left;
+}
+
+.luxury-divider i {
+    color: var(--gold);
+
+    font-family: serif;
+    font-size: 0.9rem;
+    font-style: normal;
+
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+
+    transition: opacity 0.6s ease 0.45s,
+    transform 0.6s ease 0.45s;
+}
+
+.luxury-divider.is-visible span {
+    transform: scaleX(1);
+}
+
+.luxury-divider.is-visible i {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+/* =================================
+   CRAFTSMANSHIP
+================================= */
+
+.craftsmanship {
+    position: relative;
+
+    padding: 140px 0;
+
+    background: radial-gradient(
+            circle at 50% 35%,
+            rgba(200, 169, 106, 0.055),
+            transparent 35%
+    ),
+    #070707;
+
+    overflow: hidden;
+}
+
+.craftsmanship-heading {
+    margin-bottom: 35px;
+}
+
+.craftsmanship-heading .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.craftsmanship-heading .section-label::before {
+    content: "";
+
+    width: 45px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+/* Великий кінематографічний блок */
+
+.craftsmanship-visual {
+    position: relative;
+
+    min-height: clamp(620px, 78vh, 880px);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #111;
+}
+
+/* Зображення */
+
+.craftsmanship-image {
+    position: absolute;
+    inset: -4%;
+
+    z-index: -3;
+}
+
+.craftsmanship-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: scale(1.04);
+
+    transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1.2s ease;
+}
+
+.craftsmanship-visual:hover .craftsmanship-image img {
+    filter: contrast(1.04) brightness(1.04);
+}
+
+/* Темне затемнення для читабельності */
+
+.craftsmanship-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background: linear-gradient(
+            90deg,
+            rgba(5, 5, 5, 0.88) 0%,
+            rgba(5, 5, 5, 0.58) 43%,
+            rgba(5, 5, 5, 0.12) 72%,
+            rgba(5, 5, 5, 0.34) 100%
+    ),
+    linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.18),
+            rgba(0, 0, 0, 0.05) 45%,
+            rgba(0, 0, 0, 0.66)
+    );
+}
+
+/* Легка текстура поверх фото */
+
+.craftsmanship-visual::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    opacity: 0.07;
+
+    background-image: repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.08) 0,
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px,
+            transparent 4px
+    );
+
+    mix-blend-mode: soft-light;
+}
+
+/* Текст поверх фотографії */
+
+.craftsmanship-content {
+    position: absolute;
+
+    left: clamp(30px, 6vw, 100px);
+    bottom: clamp(65px, 10vw, 130px);
+
+    max-width: 850px;
+}
+
+.craftsmanship-kicker {
+    margin: 0 0 28px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.craftsmanship-title {
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(3.5rem, 7.2vw, 7.8rem);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+}
+
+.craftsmanship-title span {
+    display: block;
+}
+
+.craftsmanship-title span:last-child {
+    margin-left: clamp(20px, 6vw, 100px);
+}
+
+.craftsmanship-title em {
+    color: var(--gold);
+
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Декоративний номер */
+
+.craftsmanship-number {
+    position: absolute;
+
+    top: 35px;
+    right: 40px;
+
+    color: rgba(255, 255, 255, 0.35);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+}
+
+/* Текст під фотографією */
+
+.craftsmanship-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 60px;
+
+    padding-top: 38px;
+}
+
+.craftsmanship-footer p {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: rgba(248, 248, 248, 0.62);
+
+    font-size: 0.96rem;
+    line-height: 1.9;
+}
+
+/* Посилання */
+
+.craftsmanship-link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    padding-bottom: 8px;
+
+    color: #f8f8f8;
+
+    font-size: 0.73rem;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.craftsmanship-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--gold);
+
+    transform: scaleX(0.22);
+    transform-origin: left;
+
+    transition: transform 0.45s ease;
+}
+
+.craftsmanship-link:hover::after {
+    transform: scaleX(1);
+}
+
+.link-arrow {
+    color: var(--gold);
+
+    font-size: 1rem;
+
+    transition: transform 0.4s ease;
+}
+
+.craftsmanship-link:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* Поява заголовка по рядках */
+
+.craftsmanship-title span {
+    opacity: 0;
+    transform: translateY(55px);
+
+    transition: opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.craftsmanship-visual.is-visible .craftsmanship-title span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.craftsmanship-visual.is-visible .craftsmanship-title span:nth-child(2) {
+    transition-delay: 0.18s;
+}
+
+.craftsmanship-kicker {
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition: opacity 0.8s ease 0.35s,
+    transform 0.8s ease 0.35s;
+}
+
+.craftsmanship-visual.is-visible .craftsmanship-kicker {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   SIGNATURE GALLERY
+================================= */
+
+.signature {
+    position: relative;
+
+    padding: 150px 0;
+
+    background: radial-gradient(
+            circle at 80% 15%,
+            rgba(200, 169, 106, 0.06),
+            transparent 30%
+    ),
+    #090909;
+
+    overflow: hidden;
+}
+
+.signature::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 1px;
+    height: 100%;
+
+    background: linear-gradient(
+            transparent,
+            rgba(200, 169, 106, 0.08),
+            transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Header */
+
+.signature-header {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: end;
+    gap: 80px;
+
+    margin-bottom: 75px;
+}
+
+.signature-header .section-title {
+    margin-top: 22px;
+    margin-bottom: 0;
+
+    font-size: clamp(3.8rem, 6vw, 7rem);
+    line-height: 0.9;
+}
+
+.signature-header .section-title em {
+    color: var(--gold);
+
+    font-weight: 400;
+    font-style: italic;
+}
+
+.signature-intro {
+    max-width: 440px;
+
+    margin: 0;
+
+    color: rgba(248, 248, 248, 0.58);
+
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+/* Editorial Grid */
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: repeat(2, minmax(310px, 42vw));
+
+    gap: 28px;
+}
+
+.signature-card {
+    position: relative;
+
+    min-height: 380px;
+
+    overflow: hidden;
+
+    background: #111;
+}
+
+.signature-card--large {
+    grid-row: 1 / 3;
+}
+
+.signature-card--wide {
+    grid-column: 1 / 3;
+
+    min-height: 520px;
+}
+
+/* Link */
+
+.signature-card-link {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    color: inherit;
+    text-decoration: none;
+
+    overflow: hidden;
+}
+
+/* Image */
+
+.signature-image {
+    position: absolute;
+    inset: 0;
+}
+
+.signature-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transform: scale(1.02);
+
+    filter: brightness(0.76) contrast(1.04) saturate(0.92);
+
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+.signature-card:hover .signature-image img {
+    transform: scale(1.055);
+
+    filter: brightness(0.9) contrast(1.05) saturate(1);
+}
+
+/* Shade */
+
+.signature-shade {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.04) 30%,
+            rgba(0, 0, 0, 0.82) 100%
+    );
+
+    transition: background 0.5s ease;
+}
+
+.signature-card:hover .signature-shade {
+    background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 20%,
+            rgba(0, 0, 0, 0.76) 100%
+    );
+}
+
+/* Gold border */
+
+.signature-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 14px;
+
+    z-index: 4;
+
+    border: 1px solid rgba(200, 169, 106, 0);
+
+    pointer-events: none;
+
+    transition: border-color 0.5s ease,
+    inset 0.5s ease;
+}
+
+.signature-card:hover::after {
+    inset: 20px;
+
+    border-color: rgba(200, 169, 106, 0.62);
+}
+
+/* Product text */
+
+.signature-info {
+    position: absolute;
+
+    left: clamp(25px, 3vw, 48px);
+    right: 90px;
+    bottom: clamp(28px, 4vw, 52px);
+
+    z-index: 3;
+
+    transform: translateY(20px);
+
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.signature-card:hover .signature-info {
+    transform: translateY(0);
+}
+
+.signature-category {
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: var(--gold);
+
+    font-size: 0.63rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.signature-info h3 {
+    margin: 0 0 9px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.2rem, 3.4vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.signature-info p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.58);
+
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+
+    opacity: 0;
+    transform: translateY(12px);
+
+    transition: opacity 0.5s ease 0.08s,
+    transform 0.5s ease 0.08s;
+}
+
+.signature-card:hover .signature-info p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Arrow */
+
+.signature-arrow {
+    position: absolute;
+
+    right: 38px;
+    bottom: 40px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    color: var(--gold);
+
+    border: 1px solid rgba(200, 169, 106, 0.38);
+    border-radius: 50%;
+
+    font-size: 1rem;
+
+    opacity: 0;
+    transform: translate(-10px, 10px);
+
+    transition: opacity 0.45s ease,
+    transform 0.45s ease,
+    background 0.45s ease,
+    color 0.45s ease;
+}
+
+.signature-card:hover .signature-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.signature-arrow:hover {
+    color: #080808;
+    background: var(--gold);
+}
+
+/* Bottom action */
+
+.signature-action {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 70px;
+}
+
+.luxury-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    min-width: 260px;
+
+    padding: 20px 32px;
+
+    color: #080808;
+    background: var(--gold);
+
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    overflow: hidden;
+
+    transition: color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.45s ease;
+}
+
+.luxury-button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #f6e3ae;
+
+    transform: translateX(-102%);
+
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.luxury-button span {
+    position: relative;
+
+    z-index: 1;
+}
+
+.luxury-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 15px 45px rgba(200, 169, 106, 0.17);
+}
+
+.luxury-button:hover::before {
+    transform: translateX(0);
+}
+
+.signature-card.reveal {
+    opacity: 0;
+    transform: translateY(70px);
+
+    transition: opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.signature-card.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.signature-card:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.signature-card:nth-child(3) {
+    transition-delay: 0.22s;
+}
+
+.signature-card:nth-child(4) {
+    transition-delay: 0.1s;
+}
+
+/*==========================
+      FINAL CTA
+==========================*/
+
+.final-cta {
+
+    position: relative;
+
+    padding: 220px 0;
+
+    background: #050505;
+
+    overflow: hidden;
+}
+
+/* Золоте сяйво */
+
+.final-cta::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 900px;
+    height: 900px;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+            circle,
+            rgba(200, 169, 106, .055),
+            transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.final-content {
+
+    text-align: center;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+.final-label {
+
+    display: inline-block;
+
+    margin-bottom: 35px;
+
+    color: var(--gold);
+
+    font-size: .7rem;
+
+    letter-spacing: .35em;
+
+    text-transform: uppercase;
+}
+
+.final-title {
+
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(5rem, 10vw, 9rem);
+
+    font-weight: 400;
+
+    line-height: .9;
+}
+
+.final-title span {
+
+    display: block;
+}
+
+.final-title em {
+
+    color: var(--gold);
+
+    font-style: italic;
+
+    font-weight: 400;
+}
+
+.final-text {
+
+    max-width: 600px;
+
+    margin: 45px auto 55px;
+
+    color: rgba(248, 248, 248, .62);
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+}
+
+.final-button {
+
+    min-width: 320px;
+}
+
+/* =================================
+   CUSTOM LUXURY CURSOR
+================================= */
+
+@media (pointer: fine) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select {
+        cursor: none;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        z-index: 99999;
+
+        width: 0;
+        height: 0;
+
+        pointer-events: none;
+
+        opacity: 0;
+
+        transition: opacity 0.3s ease;
+    }
+
+    .custom-cursor.is-visible {
+        opacity: 1;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        border-radius: 50%;
+
+        transform: translate(-50%, -50%);
+
+        pointer-events: none;
+    }
+
+    .cursor-dot {
+        width: 5px;
+        height: 5px;
+
+        background: #f3d89b;
+
+        box-shadow: 0 0 12px rgba(200, 169, 106, 0.6);
+    }
+
+    .cursor-ring {
+        width: 38px;
+        height: 38px;
+
+        border: 1px solid rgba(200, 169, 106, 0.58);
+
+        transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        opacity 0.35s ease;
+    }
+
+    .custom-cursor.is-hovering .cursor-ring {
+        width: 64px;
+        height: 64px;
+
+        border-color: rgba(200, 169, 106, 0.9);
+        background: rgba(200, 169, 106, 0.08);
+    }
+
+    .custom-cursor.is-viewing .cursor-ring {
+        width: 82px;
+        height: 82px;
+
+        border-color: rgba(246, 227, 174, 0.8);
+        background: rgba(200, 169, 106, 0.06);
+    }
+
+    .custom-cursor.is-clicking .cursor-ring {
+        width: 28px;
+        height: 28px;
+
+        background: rgba(200, 169, 106, 0.18);
+    }
+}
+
+/* =================================
+   CINEMATIC PAGE LOADER
+================================= */
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #030303;
+
+    transition: opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.loader-content {
+    position: relative;
+
+    width: min(420px, calc(100vw - 60px));
+
+    text-align: center;
+}
+
+.loader-symbol {
+    display: block;
+
+    margin-bottom: 22px;
+
+    color: var(--gold);
+
+    font-size: 1rem;
+
+    opacity: 0;
+
+    transform: scale(0) rotate(-90deg);
+
+    animation: loaderSymbol 0.8s ease forwards;
+}
+
+.loader-logo {
+    color: #f8f8f8;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.18em;
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    animation: loaderLogo 0.9s ease 0.2s forwards;
+}
+
+.loader-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 30px 0 20px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.loader-line span {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+    );
+
+    transform: translateX(-100%);
+
+    animation: loaderProgress 1.6s ease 0.35s forwards;
+}
+
+.loader-content p {
+    margin: 0;
+
+    color: rgba(248, 248, 248, 0.46);
+
+    font-size: 0.62rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+
+    opacity: 0;
+
+    animation: loaderText 0.7s ease 0.65s forwards;
+}
+
+@keyframes loaderSymbol {
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes loaderLogo {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loaderProgress {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes loaderText {
+    to {
+        opacity: 1;
+    }
+}
+
+body.is-loading {
+    overflow: hidden;
+}
+
+/* =================================
+   LUXURY FOOTER
+================================= */
+
+.site-footer {
+    position: relative;
+
+    padding: 0 0 35px;
+
+    color: #f8f8f8;
+    background: radial-gradient(
+            circle at 50% 10%,
+            rgba(200, 169, 106, 0.045),
+            transparent 32%
+    ),
+    #030303;
+
+    overflow: hidden;
+}
+
+.site-footer::before {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: -500px;
+
+    width: 900px;
+    height: 900px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+            circle,
+            rgba(200, 169, 106, 0.04),
+            transparent 68%
+    );
+
+    pointer-events: none;
+}
+
+/* Верхній роздільник */
+
+.footer-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 22px;
+
+    padding-top: 35px;
+    margin-bottom: 100px;
+
+    overflow: hidden;
+}
+
+.footer-divider span {
+    display: block;
+
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(200, 169, 106, 0.7),
+            transparent
+    );
+
+    transform: scaleX(0);
+
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.footer-divider span:first-child {
+    transform-origin: right;
+}
+
+.footer-divider span:last-child {
+    transform-origin: left;
+}
+
+.footer-divider i {
+    color: var(--gold);
+
+    font-size: 0.85rem;
+    font-style: normal;
+
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+
+    transition: opacity 0.6s ease 0.4s,
+    transform 0.6s ease 0.4s;
+}
+
+.footer-divider.is-visible span {
+    transform: scaleX(1);
+}
+
+.footer-divider.is-visible i {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+/* Верхня частина */
+
+.footer-top {
+    display: grid;
+    grid-template-columns: minmax(390px, 0.95fr) minmax(520px, 1.05fr);
+    align-items: start;
+    gap: clamp(50px, 6vw, 100px);
+
+    padding-bottom: 95px;
+}
+
+.footer-brand {
+    align-self: start;
+
+    display: inline-flex;
+    flex-direction: column;
+
+    width: fit-content;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-logo {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(4.8rem, 5.8vw, 7.2rem);
+    font-weight: 400;
+    line-height: 0.82;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+
+    transition:
+        color 0.4s ease,
+        text-shadow 0.4s ease;
+}
+
+.footer-brand:hover .footer-logo {
+    color: #f6e3ae;
+
+    text-shadow: 0 0 35px rgba(200, 169, 106, 0.18);
+}
+
+.footer-brand-caption {
+    margin-top: 24px;
+    margin-left: 6px;
+
+    color: var(--gold);
+
+    font-size: 0.63rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+}
+
+/* Колонки */
+
+.footer-columns {
+    display: grid;
+    grid-template-columns:
+        minmax(120px, 0.8fr)
+        minmax(200px, 1.25fr)
+        minmax(110px, 0.7fr);
+    gap: clamp(35px, 4vw, 65px);
+}
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-links a,
+.footer-links span {
+    overflow-wrap: anywhere;
+}
+
+.footer-heading {
+    display: block;
+
+    margin-bottom: 30px;
+
+    color: var(--gold);
+
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.footer-nav,
+.footer-links,
+.footer-socials {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.footer-nav a,
+.footer-links a,
+.footer-links span,
+.footer-socials a {
+    position: relative;
+
+    color: rgba(248, 248, 248, 0.58);
+
+    font-size: 0.84rem;
+    line-height: 1.6;
+    text-decoration: none;
+
+    transition: color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.footer-nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--gold);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.35s ease;
+}
+
+.footer-nav a:hover,
+.footer-links a:hover,
+.footer-socials a:hover {
+    color: #f8f8f8;
+}
+
+.footer-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-socials a span {
+    color: var(--gold);
+
+    transition: transform 0.35s ease;
+}
+
+.footer-socials a:hover span {
+    transform: translate(4px, -4px);
+}
+
+/* Велика фінальна фраза */
+
+.footer-statement {
+    padding: 65px 0 75px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    text-align: center;
+}
+
+.footer-statement p {
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.5rem, 4.8vw, 5.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.footer-statement span {
+    color: var(--gold);
+
+    font-style: italic;
+}
+
+/* Нижня лінія */
+
+.footer-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 40px;
+
+    padding-top: 34px;
+
+    color: rgba(248, 248, 248, 0.38);
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 28px;
+}
+
+.footer-legal a,
+.footer-back-top {
+    color: rgba(248, 248, 248, 0.42);
+
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: color 0.35s ease;
+}
+
+.footer-legal a:hover,
+.footer-back-top:hover {
+    color: var(--gold);
+}
+
+.footer-back-top {
+    justify-self: end;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-back-top span {
+    color: var(--gold);
+
+    transition: transform 0.35s ease;
+}
+
+.footer-back-top:hover span {
+    transform: translateY(-5px);
+}
+
+.footer-brand.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.footer-brand.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer-column.reveal:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.footer-column.reveal:nth-child(3) {
+    transition-delay: 0.24s;
+}
+
+/* ==================================================
+   RESPONSIVE — TABLETS AND SMALL LAPTOPS
+================================================== */
+
+@media (max-width: 1200px) {
+
+    .container-custom {
+        width: min(100% - 48px, 1080px);
+    }
+
+    section {
+        padding: 100px 0;
+    }
+
+    /* Header */
+
+    .main-nav {
+        gap: 22px;
+    }
+
+    .main-nav a,
+    .header-link {
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+    }
+
+    /* Hero */
+
+    .hero-title {
+        max-width: 650px;
+        font-size: clamp(4rem, 7vw, 6.8rem);
+    }
+
+    /* Footer */
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 65px;
+    }
+
+    .footer-logo {
+        font-size: clamp(5rem, 10vw, 8rem);
+    }
+
+    .footer-columns {
+        grid-template-columns:
+            minmax(130px, 0.8fr)
+            minmax(220px, 1.2fr)
+            minmax(120px, 0.7fr);
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE — TABLETS
+================================================== */
+
+@media (max-width: 992px) {
+
+    .container-custom {
+        width: min(100% - 40px, 900px);
+    }
+
+    section {
+        padding: 90px 0;
+    }
+
+    /* Header */
+
+    .main-nav {
+        display: none;
+    }
+
+    /* Hero */
+
+    .hero-title span {
+        margin-left: 35px;
+    }
+
+    /* Collections */
+
+    .collections-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+
+        margin-bottom: 50px;
+    }
+
+    .collections-heading .section-text {
+        max-width: 620px;
+    }
+
+    .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 500px 330px;
+    }
+
+    .collection-card-large {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    /* About */
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .about-image {
+        max-height: 720px;
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-content .section-title {
+        max-width: 700px;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+
+        margin-top: 55px;
+    }
+
+    /* Craftsmanship */
+
+    .craftsmanship {
+        padding: 100px 0;
+    }
+
+    .craftsmanship-visual {
+        min-height: 650px;
+    }
+
+    .craftsmanship-content {
+        max-width: 720px;
+    }
+
+    .craftsmanship-title span:last-child {
+        margin-left: 0;
+    }
+
+    .craftsmanship-footer {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 28px;
+    }
+
+    /* Signature */
+
+    .signature {
+        padding: 105px 0;
+    }
+
+    .signature-header {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 28px;
+
+        margin-bottom: 55px;
+    }
+
+    .signature-intro {
+        max-width: 620px;
+    }
+
+    .signature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 560px 400px 460px;
+    }
+
+    .signature-card--large,
+    .signature-card--wide {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    /* Final CTA */
+
+    .final-cta {
+        padding: 160px 0;
+    }
+
+    .final-title {
+        font-size: clamp(4.7rem, 11vw, 7.5rem);
+    }
+
+    /* Footer */
+
+    .footer-divider {
+        margin-bottom: 75px;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        grid-template-columns: 1fr auto;
+    }
+
+    .footer-back-top {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE — PHONES
+================================================== */
+
+@media (max-width: 768px) {
+
+    .container-custom {
+        width: calc(100% - 32px);
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .section-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+    }
+
+    .section-title {
+        margin-bottom: 20px;
+
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+        line-height: 0.95;
+    }
+
+    .section-text {
+        font-size: 0.92rem;
+        line-height: 1.75;
+    }
+
+    /* Header */
+
+    .site-header {
+        padding: 18px 0;
+    }
+
+    .site-header.is-scrolled {
+        padding: 14px 0;
+    }
+
+    .logo {
+        font-size: 1.55rem;
+    }
+
+    .logo span {
+        font-size: 0.48rem;
+    }
+
+    .header-link {
+        display: none;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .hero-background {
+        inset: 0;
+        background-position: 66% center;
+        transform: none;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(8, 8, 8, 0.94) 0%,
+                rgba(8, 8, 8, 0.72) 65%,
+                rgba(8, 8, 8, 0.48) 100%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(8, 8, 8, 0.35) 0%,
+                rgba(8, 8, 8, 0.3) 45%,
+                rgba(8, 8, 8, 0.9) 100%
+            );
+    }
+
+    .hero-content {
+        padding-top: 120px;
+        padding-bottom: 65px;
+    }
+
+    .hero-title {
+        max-width: 100%;
+        margin-bottom: 24px;
+
+        font-size: clamp(3.5rem, 16vw, 5.7rem);
+        line-height: 0.84;
+    }
+
+    .hero-title span {
+        margin-top: 7px;
+        margin-left: 0;
+    }
+
+    .hero-text {
+        max-width: 100%;
+
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .hero-button {
+        gap: 16px;
+
+        padding: 15px 19px;
+
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    /* Collections */
+
+    .collections-heading {
+        margin-bottom: 38px;
+    }
+
+    .collections-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .collection-card,
+    .collection-card-large {
+        min-height: min(470px, 118vw);
+    }
+
+    .collection-content {
+        left: 22px;
+        right: 22px;
+        bottom: 22px;
+    }
+
+    .collection-content h3 {
+        font-size: clamp(2.5rem, 12vw, 3.8rem);
+    }
+
+    .collection-content p {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* About */
+
+    .about-grid {
+        gap: 38px;
+    }
+
+    .about-image {
+        max-height: none;
+    }
+
+    .about-image img {
+        min-height: 430px;
+        object-fit: cover;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+
+        margin-top: 45px;
+    }
+
+    .stat-card {
+        padding: 27px 15px;
+    }
+
+    .stat-number {
+        font-size: clamp(3.7rem, 18vw, 5rem);
+    }
+
+    .luxury-divider {
+        gap: 12px;
+        margin-top: 55px;
+    }
+
+    /* Craftsmanship */
+
+    .craftsmanship {
+        padding: 75px 0;
+    }
+
+    .craftsmanship-heading {
+        margin-bottom: 25px;
+    }
+
+    .craftsmanship-heading .section-label {
+        gap: 12px;
+    }
+
+    .craftsmanship-heading .section-label::before {
+        width: 28px;
+    }
+
+    .craftsmanship-visual {
+        min-height: 610px;
+    }
+
+    .craftsmanship-image {
+        inset: 0;
+    }
+
+    .craftsmanship-image img {
+        object-position: 60% center;
+        transform: scale(1.02);
+    }
+
+    .craftsmanship-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(5, 5, 5, 0.25) 0%,
+                rgba(5, 5, 5, 0.3) 35%,
+                rgba(5, 5, 5, 0.92) 100%
+            );
+    }
+
+    .craftsmanship-content {
+        left: 22px;
+        right: 22px;
+        bottom: 55px;
+
+        max-width: none;
+    }
+
+    .craftsmanship-kicker {
+        margin-bottom: 20px;
+
+        font-size: 0.62rem;
+        line-height: 1.6;
+    }
+
+    .craftsmanship-title {
+        font-size: clamp(3.2rem, 15vw, 5.2rem);
+        line-height: 0.88;
+    }
+
+    .craftsmanship-title span:last-child {
+        margin-top: 7px;
+        margin-left: 0;
+    }
+
+    .craftsmanship-number {
+        top: 20px;
+        right: 20px;
+    }
+
+    .craftsmanship-footer {
+        padding-top: 28px;
+    }
+
+    .craftsmanship-footer p {
+        font-size: 0.88rem;
+        line-height: 1.75;
+    }
+
+    /* Signature */
+
+    .signature {
+        padding: 80px 0;
+    }
+
+    .signature::before {
+        display: none;
+    }
+
+    .signature-header {
+        margin-bottom: 38px;
+    }
+
+    .signature-header .section-title {
+        margin-top: 15px;
+
+        font-size: clamp(3.2rem, 14vw, 5rem);
+    }
+
+    .signature-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .signature-card,
+    .signature-card--large,
+    .signature-card--wide,
+    .signature-card--top,
+    .signature-card--bottom {
+        min-height: min(540px, 125vw);
+    }
+
+    .signature-card::after {
+        inset: 10px;
+    }
+
+    .signature-card:hover::after {
+        inset: 14px;
+    }
+
+    .signature-info {
+        left: 22px;
+        right: 72px;
+        bottom: 27px;
+
+        transform: none;
+    }
+
+    .signature-info h3 {
+        font-size: clamp(2.6rem, 12vw, 4rem);
+    }
+
+    .signature-info p {
+        opacity: 1;
+        transform: none;
+    }
+
+    .signature-arrow {
+        right: 20px;
+        bottom: 24px;
+
+        width: 42px;
+        height: 42px;
+
+        opacity: 1;
+        transform: none;
+    }
+
+    .signature-action {
+        margin-top: 45px;
+    }
+
+    .luxury-button {
+        min-width: 0;
+        width: 100%;
+
+        padding: 18px 20px;
+
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+    }
+
+    /* Final CTA */
+
+    .final-cta {
+        padding: 120px 0;
+    }
+
+    .final-cta::before {
+        width: 600px;
+        height: 600px;
+    }
+
+    .final-label {
+        margin-bottom: 25px;
+
+        font-size: 0.6rem;
+        line-height: 1.6;
+    }
+
+    .final-title {
+        font-size: clamp(3.6rem, 17vw, 5.7rem);
+        line-height: 0.87;
+    }
+
+    .final-text {
+        margin: 32px auto 40px;
+
+        font-size: 0.9rem;
+        line-height: 1.75;
+    }
+
+    .final-button {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding-bottom: 25px;
+    }
+
+    .footer-divider {
+        gap: 12px;
+        margin-bottom: 55px;
+    }
+
+    .footer-top {
+        gap: 55px;
+        padding-bottom: 65px;
+    }
+
+    .footer-logo {
+        font-size: clamp(3.7rem, 17vw, 6rem);
+        letter-spacing: 0.025em;
+    }
+
+    .footer-brand-caption {
+        margin-top: 18px;
+
+        font-size: 0.52rem;
+        letter-spacing: 0.32em;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+    .footer-heading {
+        margin-bottom: 20px;
+    }
+
+    .footer-statement {
+        padding: 50px 0;
+    }
+
+    .footer-statement p {
+        font-size: clamp(2.7rem, 12vw, 4.2rem);
+    }
+
+    .footer-statement span {
+        display: block;
+        margin-top: 7px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 21px;
+
+        text-align: center;
+    }
+
+    .footer-legal {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 24px;
+    }
+
+    .footer-back-top {
+        margin-top: 5px;
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE — SMALL PHONES
+================================================== */
+
+@media (max-width: 480px) {
+
+    .container-custom {
+        width: calc(100% - 24px);
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero-content {
+        padding-top: 105px;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 17vw, 4.5rem);
+    }
+
+    .hero-text {
+        font-size: 0.84rem;
+    }
+
+    .hero-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .collection-card,
+    .collection-card-large {
+        min-height: 410px;
+    }
+
+    .about-image img {
+        min-height: 380px;
+    }
+
+    .craftsmanship-visual {
+        min-height: 540px;
+    }
+
+    .craftsmanship-content {
+        bottom: 38px;
+    }
+
+    .craftsmanship-title {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+    }
+
+    .signature-card,
+    .signature-card--large,
+    .signature-card--wide,
+    .signature-card--top,
+    .signature-card--bottom {
+        min-height: 440px;
+    }
+
+    .signature-info {
+        right: 62px;
+    }
+
+    .final-cta {
+        padding: 100px 0;
+    }
+
+    .final-title {
+        font-size: clamp(3.2rem, 17vw, 4.7rem);
+    }
+
+    .loader-content {
+        width: calc(100vw - 32px);
+    }
+
+    .loader-logo {
+        font-size: clamp(2.8rem, 15vw, 4.3rem);
+        letter-spacing: 0.1em;
+    }
+
+    .footer-logo {
+        font-size: clamp(3.3rem, 17vw, 4.8rem);
+    }
+}
